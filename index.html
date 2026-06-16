@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RecruitMe | Job Search</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">RecruitMe</p>
+        <h1>Search jobs for your ideal role.</h1>
+        <p class="hero-text">Entry-level tech sales roles in New York City, NY — SDR, BDR, inside sales, and account executive positions across software, SaaS, and emerging tech. Listings update at 8 AM and 5 PM ET daily.</p>
+      </div>
+
+      <form id="searchForm" class="search-form" aria-label="RecruitMe job search">
+        <label for="roleInput">Job role</label>
+        <input id="roleInput" name="role" type="search" placeholder="e.g. Product Manager" autocomplete="off" />
+
+        <div class="buttons">
+          <button type="submit">Search</button>
+          <button type="button" id="resetButton" class="secondary">Clear</button>
+        </div>
+      </form>
+
+      <div id="status" class="status" aria-live="polite"></div>
+      <div class="refresh-panel" id="refreshPanel">
+        <p class="refresh-copy">Listings refresh automatically at 8:00 AM and 5:00 PM ET. Apply early to stay ahead of the queue.</p>
+        <div class="refresh-actions">
+          <button type="button" id="refreshButton" class="secondary">Refresh now</button>
+          <span id="lastUpdatedLabel" class="last-updated"></span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="results" aria-label="Job search results">
+        <div class="results-header">
+          <h2>Job Opportunities</h2>
+          <p id="resultsSummary">Live jobs in New York City, NY — search by role to filter results.</p>
+        </div>
+        <div id="jobList" class="job-list"></div>
+      </section>
+
+      <section class="agents" aria-label="RecruitMe assistants">
+        <div class="results-header">
+          <h2>RecruitMe Assistants</h2>
+          <p>Pick an agent to refine your search, craft outreach, or prepare for interviews.</p>
+        </div>
+
+        <div class="agent-tabs" role="tablist">
+          <button type="button" class="agent-tab active" data-agent="search" role="tab">Job Search</button>
+          <button type="button" class="agent-tab" data-agent="outreach" role="tab">Outreach Assistant</button>
+          <button type="button" class="agent-tab" data-agent="interview" role="tab">Interview Coach</button>
+        </div>
+
+        <div class="agent-panel">
+          <div class="agent-top">
+            <div>
+              <p class="agent-label">Selected role</p>
+              <p id="selectedJobLabel" class="selected-job">None selected</p>
+            </div>
+            <button id="runAgentButton">Run Agent</button>
+          </div>
+
+          <div id="agentOutput" class="agent-output" aria-live="polite">Choose an agent and select a job to get tailored help.</div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>RecruitMe is a simple job-search demo that helps you filter roles by title and location.</p>
+    </footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
